@@ -1,6 +1,6 @@
 ﻿# Velvet 1.0 (Beta 1) — SÖRF Corporation
 
-Sıfırdan geliştirilen çoklu mimari (x86_64, ia32, rmv7, arch64) işletim sistemi çekirdeği, **Kadıköy Tasarım Dili (Vanilla 1.0)** grafik arayüzü, canlı VSH> kabuğu ve UEFI fare/klavye katmanı.
+Sıfırdan geliştirilen çoklu mimari (x86_64, ia32, armv7, aarch64) işletim sistemi çekirdeği, **Kadıköy Tasarım Dili (Vanilla 1.0)** grafik arayüzü, canlı VSH> kabuğu ve UEFI fare/klavye katmanı.
 
 ## Özellikler (Beta 1)
 - **Çoklu Mimari Desteği:** x86_64 (UEFI GOP), IA_32, ARMv7 ve ARM64 çekirdek imajları
