@@ -1,4 +1,4 @@
-/* include/kadikoy_ui.h - Kadikoy Tasarim Dili & Vanilla UI */
+/* include/kadikoy_ui.h - Kadikoy Tasarim Dili & Window Manager API */
 #ifndef VELVET_KADIKOY_UI_H
 #define VELVET_KADIKOY_UI_H
 
@@ -18,5 +18,7 @@ void kadikoy_ui_init(void);
 void kadikoy_ui_apply_palette(const velvet_theme_palette_t* palette);
 void kadikoy_ui_render_boot_banner(const char* arch_name);
 void kadikoy_ui_update_shell(const char* input_line, const char* output_line);
+int  kadikoy_ui_handle_click(int32_t mx, int32_t my);
+int  kadikoy_ui_is_window_open(void);
 
 #endif

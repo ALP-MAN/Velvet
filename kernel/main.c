@@ -1,4 +1,4 @@
-/* kernel/main.c - Velvet 1.0 Architecture-Independent Kernel, Mouse & Live Shell */
+/* kernel/main.c - Velvet 1.0 Beta 2 Kernel, Mouse, Window Clicks, Firefox VPK & Live Shell */
 #include "../include/arch.h"
 #include "../include/vpk.h"
 #include "../include/kadikoy_ui.h"
@@ -59,7 +59,12 @@ void kernel_main(uint32_t magic, uint32_t addr) {
     const uint8_t* shell_data = vpk_get_payload(vpk_shell_blob, vpk_shell_blob_len, &shell_payload_len);
     (void)shell_data;
 
-    /* 3. Fare Imleci & Canli VSH Komut Dongusu */
+    /* 3. Gercek Firefox 133 VPK paketini dogrula */
+    uint32_t ff_payload_len = 0;
+    const uint8_t* ff_data = vpk_get_payload(vpk_firefox_blob, vpk_firefox_blob_len, &ff_payload_len);
+    (void)ff_data;
+
+    /* 4. Fare Imleci, Pencere Kontrolleri & Canli VSH Komut Dongusu */
     char cmd_buf[40];
     char disp_buf[42];
     int len = 0;
@@ -67,12 +72,16 @@ void kernel_main(uint32_t magic, uint32_t addr) {
 
     int32_t mx = (int32_t)(fb_get_width() / 2);
     int32_t my = (int32_t)(fb_get_height() / 2);
+    int prev_btn = 0;
     fb_update_cursor(mx, my);
 
     while (1) {
         int32_t dx = 0, dy = 0;
         int btn = 0;
         if (arch_mouse_poll(&dx, &dy, &btn)) {
+            int clicked = (btn && !prev_btn) ? 1 : 0;
+            prev_btn = btn;
+
             if (dx != 0 || dy != 0) {
                 mx += dx;
                 my += dy;
@@ -84,10 +93,25 @@ void kernel_main(uint32_t magic, uint32_t addr) {
                 if (my > max_h) my = max_h;
                 fb_update_cursor(mx, my);
             }
+
+            if (clicked) {
+                if (kadikoy_ui_handle_click(mx, my)) {
+                    /* Pencere kapatildiysa giris tamponunu da sifirla */
+                    if (!kadikoy_ui_is_window_open()) {
+                        len = 0;
+                        disp_buf[0] = '_';
+                        disp_buf[1] = 0;
+                    }
+                    fb_update_cursor(mx, my);
+                }
+            }
         }
 
         char c = arch_getc();
         if (c == 0) continue;
+
+        /* Pencere simge durumunda veya kapaliyken klavye girisini beklemede tut */
+        if (!kadikoy_ui_is_window_open()) continue;
 
         if (c == '\n') {
             cmd_buf[len] = 0;
@@ -95,13 +119,21 @@ void kernel_main(uint32_t magic, uint32_t addr) {
                 last_out = "KOMUT GIRILMEDI. 'HELP' YAZIN.";
             }
             else if (str_eq_ci(cmd_buf, "HELP")) {
-                last_out = "SYSINFO - VPK - THEME - CLEAR";
+                last_out = "SYSINFO - VPK - FIREFOX - THEME - CLEAR";
             }
             else if (str_eq_ci(cmd_buf, "SYSINFO")) {
-                last_out = "VELVET 1.0 BETA 1 - SORF CORPORATION (X86_64)";
+                last_out = "VELVET 1.0 BETA 2 - SORF CORPORATION (X86_64)";
             }
             else if (str_eq_ci(cmd_buf, "VPK")) {
-                last_out = "YUKLU: KADIKOY-THEME (192B), VELVET-SHELL (137B)";
+                last_out = "3 PAKET AKTIF: THEME, SHELL, FIREFOX-133";
+            }
+            else if (str_eq_ci(cmd_buf, "FIREFOX")) {
+                if (ff_payload_len > 0) {
+                    last_out = "FIREFOX 133.0 VPK DOGRULANDI (GECKO -> LADIK)";
+                }
+                else {
+                    last_out = "HATA: FIREFOX VPK PAKETI BULUNAMADI!";
+                }
             }
             else if (str_eq_ci(cmd_buf, "THEME")) {
                 last_out = "TEMA: KADIKOY VANILLA 1.0 (#14181F / #E6B86A)";
