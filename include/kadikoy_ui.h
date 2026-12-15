@@ -16,9 +16,12 @@ typedef struct {
 
 void kadikoy_ui_init(void);
 void kadikoy_ui_apply_palette(const velvet_theme_palette_t* palette);
+const char* kadikoy_ui_toggle_wallpaper(void);
+const char* kadikoy_ui_cycle_theme(void);
 void kadikoy_ui_render_boot_banner(const char* arch_name);
 void kadikoy_ui_update_shell(const char* input_line, const char* output_line);
 int  kadikoy_ui_handle_click(int32_t mx, int32_t my);
+int  kadikoy_ui_handle_mouse(int32_t mx, int32_t my, int btn_down);
 int  kadikoy_ui_is_window_open(void);
 
 #endif

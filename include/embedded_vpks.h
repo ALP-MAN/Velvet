@@ -1,4 +1,4 @@
-﻿/* include/embedded_vpks.h - Velvet 1.0 Beta 2 (64-Byte VPK1 Header) */
+﻿/* include/embedded_vpks.h - Velvet 1.0 Beta 3 (64-Byte VPK1 Header) */
 #ifndef VELVET_EMBEDDED_VPKS_H
 #define VELVET_EMBEDDED_VPKS_H
 #include <stdint.h>

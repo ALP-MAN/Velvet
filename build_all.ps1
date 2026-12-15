@@ -3,7 +3,7 @@ if ($env:Path -notlike "*C:\Program Files\LLVM\bin*") {
     $env:Path += ";C:\Program Files\LLVM\bin"
 }
 
-$COMMON = @("kernel\main.c", "kernel\vpk_loader.c", "kernel\kadikoy_ui.c", "kernel\fb.c", "kernel\font.c")
+$COMMON = @("kernel\main.c", "kernel\vpk_loader.c", "kernel\kadikoy_ui.c", "kernel\fb.c", "kernel\font.c", "gfx\gfx_engine.c")
 
 Write-Host "[1/4] x86_64 (UEFI) derleniyor..." -ForegroundColor Cyan
 clang --target=x86_64-unknown-windows -ffreestanding -fno-stack-protector -mno-red-zone -O2 -nostdlib "-Wl,-entry:efi_main" "-Wl,-subsystem:efi_application" arch\x86_64\boot_uefi.c $COMMON -o velvet-x86_64.efi
