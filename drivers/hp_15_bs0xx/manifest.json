@@ -1,0 +1,22 @@
+﻿{
+  "package": "velvet-hp15-bs0xx-drivers",
+  "version": "1.0.0",
+  "architecture": "x86_64",
+  "repository": "rollysback",
+  "target_device": {
+    "vendor": "HP",
+    "model": "15-bs0xx",
+    "cpu": "Intel Core i3-6006U (Skylake)",
+    "gpu": "Intel HD Graphics 520"
+  },
+  "modules": [
+    { "name": "gop-intel-hd520",   "category": "display", "type": "framebuffer_fallback", "status": "enabled" },
+    { "name": "ahci-sata-generic", "category": "storage", "type": "uefi_block",           "status": "enabled" },
+    { "name": "xhci-usb3-hid",     "category": "input",   "type": "keyboard_mouse_usb",   "status": "enabled" },
+    { "name": "rtl8723de-wifi",    "category": "network", "type": "stub_pending_snp",     "status": "planned" },
+    { "name": "alc282-hda-audio",  "category": "audio",   "type": "stub_pending_hda",     "status": "planned" }
+  ],
+  "requires": {
+    "velvet_kernel": ">=1.0-beta4"
+  }
+}
